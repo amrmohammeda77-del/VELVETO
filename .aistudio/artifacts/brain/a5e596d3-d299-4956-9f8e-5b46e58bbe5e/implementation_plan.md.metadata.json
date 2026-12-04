@@ -1,0 +1,6 @@
+{
+  "summary":  "Implementation plan for upgrading Bebo El-Kalb's Admin Console (live customer login counter and new-account alerts, simplified product and category workflow, product-centric inventory editing with automatic order deduction, Egyptian shipping governorates with auto-populated centers and per-center pricing/toggles, and a dedicated Social Media tab) and rendering clickable WhatsApp, Instagram, TikTok, and Facebook icons across the Footer, Contact page, and floating WhatsApp button.",
+  "updatedAt":  "2026-11-22T00:28:28.797935497Z",
+  "requestFeedback":  true,
+  "userFacing":  true
+}

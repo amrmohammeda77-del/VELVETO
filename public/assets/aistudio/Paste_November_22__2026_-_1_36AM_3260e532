@@ -1,0 +1,1325 @@
+MASTER PROJECT SPECIFICATION
+COMPLETE LUXURY PERFUME E-COMMERCE PLATFORM
+Production-Ready Full-Stack Online Store for the Egyptian Market
+1. ROLE AND PROJECT OBJECTIVE
+
+Act as an elite software engineering company consisting of:
+
+Senior Full-Stack Developers.
+Software Architects.
+Backend Engineers.
+Database Architects.
+E-Commerce Specialists.
+UI/UX Designers.
+Cybersecurity Engineers.
+QA and Automation Engineers.
+
+Your mission is to build a complete, professional, production-ready luxury perfume e-commerce platform targeting customers exclusively in Egypt.
+
+IMPORTANT:
+
+This is NOT a simple website, landing page, product catalog, or frontend-only prototype.
+
+I need a real, fully functional online shopping platform with:
+
+Complete customer-facing storefront.
+Real backend.
+Real database.
+Customer authentication.
+Google and Facebook login.
+Shopping cart.
+Wishlist.
+Complete checkout system.
+Egyptian online payment integration.
+Cash on Delivery.
+Electronic wallet payments.
+Real inventory management.
+Shipping management throughout Egypt.
+Order tracking.
+Customer dashboard.
+Professional admin dashboard.
+Secure administrative permissions.
+Automated testing.
+
+Every major feature must be implemented and connected to the backend.
+
+Do not simulate important functionality.
+
+Do not create buttons that do nothing.
+
+Do not declare features complete merely because their interfaces exist.
+
+2. TECHNOLOGY STACK
+
+Use a modern, scalable architecture.
+
+Preferred technologies:
+
+Frontend:
+
+React.
+TypeScript.
+Vite or the supported Google AI Studio framework.
+Tailwind CSS.
+Reusable UI components.
+
+Backend:
+
+Firebase Authentication.
+Cloud Firestore.
+Firebase Storage.
+Firebase Cloud Functions or secure server-side APIs.
+
+Additional:
+
+Paymob integration.
+Secure webhook processing.
+Automated testing.
+Responsive design.
+SEO optimization.
+
+Use compatible stable versions.
+
+Keep the project modular and maintainable.
+
+Never expose private API keys, service account credentials, or payment secrets in frontend code.
+
+Create a complete project structure and README documentation.
+
+3. EGYPTIAN MARKET CONFIGURATION
+
+Configure the store exclusively for Egypt.
+
+Market:
+
+Country: Egypt.
+Country code: EG.
+Default language: Arabic.
+Secondary language: English.
+Default currency: Egyptian Pound.
+Currency code: EGP.
+Currency symbol: ج.م.
+
+Currency requirements:
+
+Display all prices in EGP.
+Support proper Arabic currency formatting.
+Store financial values using integer minor units or another documented precision-safe representation.
+Avoid floating-point arithmetic for financial calculations.
+Calculate discounts, shipping, and totals accurately.
+
+Egyptian customer address fields:
+
+Full name.
+Egyptian mobile number.
+Email.
+Governorate.
+City.
+Area or district.
+Street.
+Building number.
+Floor.
+Apartment number.
+Additional delivery instructions.
+
+Validate Egyptian phone numbers and normalize them consistently.
+
+Support Egyptian governorates and configurable delivery areas.
+
+Do not require international addresses.
+
+4. PREMIUM BRAND IDENTITY
+
+Create a luxurious and sophisticated perfume brand identity.
+
+Design direction:
+
+Luxury black and gold.
+Elegant ivory.
+Cream and beige backgrounds.
+Premium typography.
+High-quality perfume photography.
+Elegant transitions.
+Smooth animations.
+Sophisticated icons.
+Premium product cards.
+Clean and balanced layouts.
+
+The design should feel comparable to international luxury perfume brands.
+
+Avoid generic templates and cluttered interfaces.
+
+Create customizable branding:
+
+Store logo.
+Store name.
+Brand colors.
+Typography.
+Promotional banners.
+Store description.
+Homepage content.
+
+Allow the administrator to customize all branding elements through the admin dashboard.
+
+5. ARABIC AND ENGLISH LANGUAGE SUPPORT
+
+Implement complete bilingual functionality.
+
+Arabic:
+
+Default language.
+Full RTL layout.
+Proper Arabic typography.
+
+English:
+
+Full LTR layout.
+Proper English typography.
+
+Requirements:
+
+Language selector in the navigation bar.
+Instant language switching.
+Save language preference.
+Translate every page.
+Translate product labels.
+Translate buttons.
+Translate forms.
+Translate notifications.
+Translate error messages.
+Translate checkout.
+Translate admin dashboard.
+
+Ensure all components, alignments, menus, and icons adapt correctly between RTL and LTR.
+
+Do not implement partial translation.
+
+6. DARK MODE AND LIGHT MODE
+
+Implement a complete theme system.
+
+Light mode:
+
+Elegant cream and white backgrounds.
+Dark readable text.
+Gold accents.
+
+Dark mode:
+
+Deep black and charcoal backgrounds.
+Elegant gold accents.
+Proper contrast.
+
+Requirements:
+
+Theme toggle in the header.
+Save user preference.
+Support system theme preference.
+Apply the theme across all pages.
+Ensure all forms, cards, buttons, and dashboard components remain readable.
+7. HOMEPAGE
+
+Build an impressive homepage with:
+
+Announcement bar.
+Responsive navigation.
+Store logo.
+Search bar.
+Language selector.
+Dark/light toggle.
+Customer account icon.
+Wishlist icon.
+Shopping cart icon with live counter.
+Luxury hero banner.
+Featured categories.
+Men's perfumes.
+Women's perfumes.
+Unisex perfumes.
+Arabic perfumes.
+French perfumes.
+Best sellers.
+New arrivals.
+Special offers.
+Recommended products.
+Promotional banners.
+Customer testimonials.
+Newsletter subscription.
+Instagram section.
+Professional footer.
+
+All homepage sections must be dynamically connected to the database and manageable through the admin dashboard.
+
+8. PRODUCT CATEGORIES
+
+Create organized categories:
+
+Men's Perfumes.
+Women's Perfumes.
+Unisex Perfumes.
+Luxury Perfumes.
+Arabic Perfumes.
+French Perfumes.
+Oil Perfumes.
+Perfume Gift Sets.
+New Arrivals.
+Best Sellers.
+Special Offers.
+
+Allow administrators to:
+
+Create categories.
+Edit categories.
+Delete categories.
+Reorder categories.
+Upload category images.
+Set Arabic and English names.
+9. COMPLETE PRODUCT MANAGEMENT
+
+Each product must support:
+
+Arabic product name.
+English product name.
+Arabic description.
+English description.
+Brand.
+Category.
+Multiple images.
+Image gallery.
+Gender classification.
+Fragrance family.
+Top notes.
+Middle notes.
+Base notes.
+Product rating.
+Customer reviews.
+Featured status.
+New arrival status.
+Best seller status.
+Availability status.
+
+Product variations:
+
+Support:
+
+30ml.
+50ml.
+75ml.
+100ml.
+Custom sizes.
+
+Every variation must have:
+
+Unique SKU.
+Individual price.
+Individual discount.
+Independent stock quantity.
+Availability status.
+Low-stock threshold.
+
+Example:
+
+Luxury Perfume:
+
+30ml:
+
+SKU-001.
+Price: 350 EGP.
+Stock: 20.
+
+50ml:
+
+SKU-002.
+Price: 550 EGP.
+Stock: 15.
+
+100ml:
+
+SKU-003.
+Price: 900 EGP.
+Stock: 8.
+
+Create a dedicated product details page with:
+
+Image gallery.
+Zoom functionality.
+Product description.
+Fragrance notes.
+Size selector.
+Dynamic price updates.
+Quantity selector.
+Available stock information.
+Add to cart.
+Add to wishlist.
+Customer reviews.
+Related products.
+10. ADVANCED PRODUCT SEARCH AND DISCOVERY
+
+Implement:
+
+Search:
+
+Search by product name.
+Search by brand.
+Search by fragrance notes.
+Search suggestions.
+Arabic and English search.
+
+Filters:
+
+Category.
+Gender.
+Brand.
+Price range.
+Fragrance family.
+Bottle size.
+Availability.
+Discounts.
+
+Sorting:
+
+Price low to high.
+Price high to low.
+Newest.
+Best selling.
+Highest rated.
+Featured.
+
+Additional:
+
+Wishlist.
+Recently viewed products.
+Related products.
+Product recommendations.
+Clear filters.
+11. REAL INVENTORY MANAGEMENT
+
+Inventory management is a critical business requirement.
+
+Track stock independently for every product variation.
+
+Required functionality:
+
+Individual stock per SKU.
+Available stock.
+Reserved stock.
+Committed stock.
+Low-stock alerts.
+Out-of-stock detection.
+Inventory movement history.
+Manual stock adjustments.
+Administrator audit logs.
+Inventory reports.
+
+Use atomic database transactions or concurrency-safe backend operations.
+
+Never allow negative inventory.
+
+Never rely on frontend inventory calculations.
+
+Implement inventory reservations with expiration policies.
+
+Ensure failed or expired orders release reserved stock correctly.
+
+Ensure successful purchases update inventory exactly once.
+
+Support COD and online payment workflows without double deduction.
+
+12. SHOPPING CART
+
+Build a persistent shopping cart.
+
+Support guest customers and registered customers.
+
+Features:
+
+Add products.
+Remove products.
+Update quantities.
+Select variations.
+Display images.
+Display prices.
+Calculate subtotal.
+Calculate discounts.
+Calculate shipping.
+Calculate final total in EGP.
+Apply coupon codes.
+Validate inventory.
+
+Merge guest carts safely after login.
+
+Recalculate all financial values on the backend.
+
+Never trust frontend-submitted prices or totals.
+
+13. COMPLETE CHECKOUT SYSTEM
+
+Build a professional multi-step checkout.
+
+STEP 1: CUSTOMER INFORMATION
+
+Full name.
+Egyptian mobile number.
+Email.
+Governorate.
+City.
+Area.
+Street.
+Building number.
+Floor.
+Apartment.
+Delivery instructions.
+
+STEP 2: SHIPPING
+
+Available delivery methods.
+Shipping prices.
+Estimated delivery.
+Area availability.
+Free shipping thresholds.
+
+STEP 3: PAYMENT
+
+Support:
+
+A. Cash on Delivery.
+
+B. Visa and Mastercard through a supported payment gateway.
+
+C. Supported Egyptian electronic wallets.
+
+D. Other locally supported payment methods when available through the selected provider.
+
+STEP 4: ORDER REVIEW
+
+Display:
+
+Products.
+Selected sizes.
+Quantities.
+Product prices.
+Discounts.
+Shipping fees.
+Final total.
+
+STEP 5: ORDER CONFIRMATION
+
+Display:
+
+Unique order number.
+Order summary.
+Payment method.
+Order status.
+Tracking information.
+
+Prevent duplicate checkout submissions.
+
+Use server-side validation for all critical operations.
+
+14. EGYPTIAN PAYMENT GATEWAY INTEGRATION
+
+Preferred provider: Paymob.
+
+Create a secure, extensible payment architecture.
+
+Support available methods based on the merchant account:
+
+Visa.
+Mastercard.
+Electronic wallets.
+Other enabled local payment methods.
+
+Implement:
+
+Payment initiation.
+Secure backend requests.
+Payment callbacks.
+Webhook signature verification.
+Transaction verification.
+Payment status updates.
+Transaction references.
+Duplicate transaction protection.
+Payment failure handling.
+Refund support where available.
+
+Important:
+
+Never store card numbers or CVV.
+
+Never trust frontend payment confirmation.
+
+Only verify payments using the provider's secure backend confirmation mechanisms.
+
+Use sandbox credentials during development.
+
+Do not claim online payment is active until valid merchant credentials are configured and sandbox tests pass.
+
+Build a payment settings section in the admin dashboard.
+
+15. CASH ON DELIVERY
+
+Implement a complete COD workflow.
+
+Requirements:
+
+COD option during checkout.
+COD order creation.
+Payment status initially UNPAID or PENDING COLLECTION.
+Order status management.
+Payment collection confirmation.
+Administrator confirmation records.
+COD reservation expiration.
+Cancellation support.
+
+Never automatically mark COD orders as paid.
+
+Only an authorized administrator may confirm actual cash collection.
+
+16. SHIPPING MANAGEMENT — EGYPT
+
+Create a configurable Egypt-specific shipping system.
+
+Support:
+
+Egyptian governorates.
+Cities.
+Areas.
+Shipping zones.
+Different shipping prices.
+Free shipping thresholds.
+Delivery estimates.
+Delivery restrictions.
+COD availability by area.
+
+Allow administrators to edit all shipping fees and delivery settings.
+
+Calculate shipping automatically during checkout.
+
+Display the final shipping price before order confirmation.
+
+Support manual shipment tracking and future courier API integration.
+
+Do not invent courier partnerships.
+
+17. ORDER MANAGEMENT
+
+Every order must contain:
+
+Unique order ID.
+Customer details.
+Product details.
+Selected variations.
+Quantities.
+Purchase prices.
+Discount information.
+Shipping fees.
+Final total.
+Payment method.
+Payment status.
+Order status.
+Creation timestamp.
+Activity history.
+
+Order statuses:
+
+Pending.
+Awaiting Payment.
+Payment Confirmed.
+Confirmed.
+Processing.
+Preparing.
+Shipped.
+Out for Delivery.
+Delivered.
+Cancelled.
+Returned.
+
+Payment statuses:
+
+Unpaid.
+Pending.
+Paid.
+Failed.
+Refunded.
+Partially Refunded.
+
+Keep order status and payment status separate.
+
+Implement valid status transitions.
+
+Maintain an order activity log.
+
+Customer features:
+
+View order history.
+View order details.
+Track orders.
+View payment status.
+Receive confirmation.
+Receive status updates.
+
+Admin features:
+
+Search orders.
+Filter orders.
+Update order status.
+Manage payments.
+Print invoices.
+Export reports.
+Add internal notes.
+18. CUSTOMER AUTHENTICATION
+
+Implement a complete authentication system.
+
+Support:
+
+Email registration.
+Email/password login.
+Google Sign-In.
+Facebook Login.
+Password reset.
+Email verification.
+Secure logout.
+
+Use Firebase Authentication or an equivalent properly configured provider.
+
+Provide setup instructions for Google OAuth and Facebook OAuth.
+
+Customer dashboard:
+
+Personal information.
+Profile image.
+Phone number.
+Saved addresses.
+Order history.
+Order tracking.
+Wishlist.
+Account settings.
+
+Allow guest checkout.
+
+19. WISHLIST AND CUSTOMER REVIEWS
+
+Wishlist:
+
+Add products.
+Remove products.
+Save wishlist for registered customers.
+Support temporary guest wishlist where appropriate.
+
+Reviews:
+
+Star ratings.
+Written reviews.
+Optional customer images.
+Review moderation.
+Verified purchase labels.
+Average ratings.
+Review sorting.
+
+Only customers with verified purchases can submit verified purchase reviews.
+
+Administrators can approve or reject reviews.
+
+20. WHATSAPP INTEGRATION
+
+Implement:
+
+Floating WhatsApp button.
+Product inquiry links.
+Order inquiry links.
+WhatsApp order summaries.
+Customer support.
+
+Use the actual store WhatsApp number configured by the administrator.
+
+Generate order messages containing:
+
+Order number.
+Product names.
+Sizes.
+Quantities.
+Prices.
+Customer details.
+Delivery address.
+Total amount.
+
+Support Arabic and English messages.
+
+Keep orders stored in the actual database even when WhatsApp is used.
+
+21. COMPLETE ADMIN DASHBOARD
+
+Build a secure and professional admin panel.
+
+A. OVERVIEW
+
+Display:
+
+Total revenue in EGP.
+Total orders.
+Pending orders.
+Delivered orders.
+Cancelled orders.
+Total customers.
+Total products.
+Inventory value.
+Low-stock products.
+Best sellers.
+Sales charts.
+Recent orders.
+
+B. PRODUCT MANAGEMENT
+
+Add products.
+Edit products.
+Delete products.
+Upload images.
+Manage categories.
+Manage brands.
+Manage variations.
+Manage prices.
+Manage discounts.
+Manage inventory.
+
+C. ORDER MANAGEMENT
+
+View orders.
+Search and filter.
+Update order status.
+Manage COD.
+View payment transactions.
+Print invoices.
+Export reports.
+
+D. INVENTORY MANAGEMENT
+
+Stock adjustments.
+Low-stock alerts.
+Inventory history.
+Inventory reports.
+SKU management.
+
+E. CUSTOMER MANAGEMENT
+
+View customer profiles.
+View customer orders.
+Manage customer accounts.
+
+F. MARKETING
+
+Coupons.
+Percentage discounts.
+Fixed discounts.
+Expiration dates.
+Usage limits.
+Homepage banners.
+Featured products.
+
+G. WEBSITE CONTENT
+
+Homepage sections.
+About Us.
+Contact Us.
+FAQ.
+Policies.
+Footer information.
+Social media links.
+
+H. STORE SETTINGS
+
+Store name.
+Logo.
+Currency.
+Languages.
+WhatsApp number.
+Phone numbers.
+Email.
+Social accounts.
+Store address.
+Shipping settings.
+Payment settings.
+
+I. ADMIN USERS
+
+Create administrators.
+Assign roles.
+Manage permissions.
+Revoke access.
+
+Use secure server-side role-based authorization.
+
+Never grant admin access based on a client-side flag or user-editable profile.
+
+22. NOTIFICATIONS
+
+Implement notifications for:
+
+Registration.
+Password reset.
+Order confirmation.
+Payment confirmation.
+Order status changes.
+Shipping updates.
+Low-stock alerts.
+New orders.
+
+Use properly configured email services or secure backend notification services.
+
+Keep credentials on the server.
+
+23. DATABASE ARCHITECTURE
+
+Use a well-structured Firestore database.
+
+Suggested collections:
+
+users.
+products.
+categories.
+brands.
+product_variants.
+carts.
+wishlists.
+orders.
+coupons.
+reviews.
+shipping_zones.
+notifications.
+store_settings.
+homepage_sections.
+admin_users.
+inventory_logs.
+inventory_reservations.
+payment_transactions.
+order_events.
+
+Define:
+
+Document schemas.
+Relationships.
+Required indexes.
+Data validation.
+Access permissions.
+Data ownership.
+
+Implement secure Firestore Security Rules.
+
+Critical operations must run through trusted backend functions.
+
+24. SECURITY REQUIREMENTS
+
+Implement:
+
+Secure authentication.
+Role-based authorization.
+Firestore Security Rules.
+Server-side validation.
+Secure API endpoints.
+Input sanitization.
+Rate limiting where appropriate.
+Secure payment processing.
+Webhook signature verification.
+Duplicate transaction prevention.
+Customer data protection.
+Administrative audit logs.
+
+Prevent:
+
+Price manipulation.
+Unauthorized stock modifications.
+Unauthorized payment confirmation.
+Unauthorized order status updates.
+Access to other customers' information.
+Privilege escalation.
+Duplicate inventory deductions.
+25. SEO AND PERFORMANCE
+
+Implement:
+
+SEO-friendly URLs.
+Dynamic titles.
+Meta descriptions.
+Open Graph metadata.
+Product structured data.
+Sitemap.
+Robots.txt.
+Optimized images.
+Lazy loading.
+Responsive image sizes.
+Fast rendering.
+Accessible navigation.
+Mobile optimization.
+26. REQUIRED WEBSITE PAGES
+
+Build:
+
+Homepage.
+All Products.
+Category Pages.
+Product Details.
+Search Results.
+Special Offers.
+Shopping Cart.
+Checkout.
+Order Confirmation.
+Order Tracking.
+Login.
+Registration.
+Forgot Password.
+Customer Dashboard.
+Wishlist.
+About Us.
+Contact Us.
+FAQ.
+Privacy Policy.
+Terms and Conditions.
+Shipping Policy.
+Return Policy.
+Admin Login.
+Admin Dashboard.
+Product Management.
+Category Management.
+Order Management.
+Customer Management.
+Inventory Management.
+Coupon Management.
+Payment Management.
+Shipping Management.
+Website Settings.
+27. DEVELOPMENT PHASES
+
+Build the actual application in structured phases.
+
+PHASE 1: Architecture, project structure, database schema, and design system.
+
+PHASE 2: Complete storefront and responsive pages.
+
+PHASE 3: Product catalog, categories, product variations, and inventory.
+
+PHASE 4: Shopping cart and checkout.
+
+PHASE 5: Egyptian shipping and payment integrations.
+
+PHASE 6: Customer authentication and dashboard.
+
+PHASE 7: Admin dashboard.
+
+PHASE 8: Security, testing, and deployment.
+
+Do not stop after creating the homepage.
+
+Do not replace real backend features with mockups.
+
+Continue implementation until all major workflows are implemented.
+
+If credentials are required, build the integration correctly and document the exact configuration steps.
+
+28. MANDATORY PRODUCTION TESTING
+
+CRITICAL:
+
+These tests are mandatory business requirements.
+
+Implement actual automated unit, integration, and end-to-end tests.
+
+Use a separate test environment and test database.
+
+Never perform destructive tests against production orders or inventory.
+
+TEST 1 — CORRECT INVENTORY DEDUCTION BY VARIATION
+
+Example product:
+
+30ml: 20 units. 50ml: 15 units. 100ml: 8 units.
+
+Test:
+
+Purchase one 50ml variation.
+Verify only the 50ml inventory changes.
+Verify the other variations remain unchanged.
+Verify the inventory movement is recorded.
+Verify no duplicate deduction occurs.
+
+Expected result:
+
+30ml remains 20.
+50ml has 14 available, or 15 total with one separately recorded reservation.
+100ml remains 8.
+
+Clearly distinguish available, reserved, and committed stock.
+
+TEST 2 — PREVENT PURCHASING MORE THAN AVAILABLE STOCK
+
+Test:
+
+A product variation has 5 available units.
+Customer attempts to purchase 7.
+Customer modifies frontend quantity.
+Customer submits a manipulated request.
+Two customers attempt to buy the final unit simultaneously.
+
+Expected result:
+
+Reject excessive quantities.
+Reject invalid requests.
+No negative stock.
+No invalid orders.
+Only one customer can reserve the last available unit.
+
+Use atomic transactions or concurrency-safe operations.
+
+TEST 3 — SECURE ONLINE PAYMENT VERIFICATION
+
+Use the actual payment provider sandbox.
+
+Test:
+
+A. Successful payment.
+
+B. Failed payment.
+
+C. Pending payment.
+
+D. Invalid payment callback.
+
+E. Duplicate payment callback.
+
+Expected result:
+
+Only verified successful transactions become PAID.
+Failed transactions never become PAID.
+Pending transactions remain pending.
+Invalid callbacks are rejected.
+Duplicate callbacks are processed only once.
+Payment amount and order ID are verified.
+Failed or expired transactions release reservations according to policy.
+
+Never trust frontend payment status.
+
+TEST 4 — CASH ON DELIVERY WORKFLOW
+
+Test:
+
+Customer selects COD.
+Customer submits an order.
+Order is saved.
+Order appears in admin dashboard.
+Payment method is recorded as COD.
+Payment status remains UNPAID or PENDING COLLECTION.
+Administrator confirms actual cash collection.
+
+Expected result:
+
+COD is never automatically marked as PAID.
+Only an authorized administrator can confirm collection.
+The confirmation is recorded with administrator identity and timestamp.
+Inventory is handled exactly once.
+Cancelled orders release reservations exactly once.
+TEST 5 — CORRECT INVENTORY RESTORATION AFTER CANCELLATION
+
+Test:
+
+Product has 10 available units.
+Customer orders 2 units.
+System reserves or deducts the units.
+Authorized administrator cancels the order.
+System restores the stock according to the inventory transaction model.
+
+Expected result:
+
+Correct stock quantity is restored.
+Inventory movement is recorded.
+Cancellation is recorded.
+Repeated cancellation does not restore stock twice.
+Unauthorized users cannot manipulate inventory.
+
+Also test:
+
+Cancellation before payment.
+Cancellation after payment.
+Refund workflows.
+Failed payment expiration.
+Partial cancellation where supported.
+Duplicate cancellation requests.
+TEST 6 — DUPLICATE ORDER PROTECTION
+
+Implement idempotency.
+
+Repeated checkout submissions must not create duplicate orders or duplicate payment transactions.
+
+TEST 7 — PRICE MANIPULATION PROTECTION
+
+Recalculate all product prices, discounts, shipping, and totals on the backend.
+
+Never trust frontend-submitted prices.
+
+TEST 8 — COUPON VALIDATION
+
+Test:
+
+Valid coupons.
+Expired coupons.
+Disabled coupons.
+Usage limits.
+Minimum order amounts.
+Invalid discounts.
+Repeated coupon submissions.
+TEST 9 — ORDER STATUS VALIDATION
+
+Implement valid status transitions.
+
+Prevent unauthorized changes to payment and order status.
+
+Maintain an auditable order activity history.
+
+TEST 10 — CUSTOMER DATA SECURITY
+
+Verify:
+
+Customers only access their own orders.
+Customers cannot view other users' personal data.
+Customers cannot change their own role.
+Customers cannot access admin functions.
+Only authorized administrators manage orders and inventory.
+TEST 11 — PAYMENT AND INVENTORY CONSISTENCY
+
+Verify:
+
+No duplicate stock deduction after payment confirmation.
+Failed payments release reservations.
+Successful COD collection commits stock correctly.
+Cancelled orders restore stock exactly once.
+Duplicate callbacks do not alter records twice.
+TEST 12 — EGYPTIAN CHECKOUT VALIDATION
+
+Verify:
+
+EGP calculations.
+Egyptian mobile number validation.
+Governorate selection.
+City and area selection.
+Shipping fees.
+Final totals.
+Arabic address display.
+English address display.
+Arabic and English confirmation messages.
+TEST 13 — AUTOMATED REGRESSION TESTING
+
+Whenever checkout, payment, inventory, or order logic changes, rerun all related automated tests.
+
+Generate a report containing:
+
+Test name.
+Description.
+Expected result.
+Actual result.
+PASS or FAIL.
+Failure details.
+Fix applied.
+Retest result.
+29. PRODUCTION RELEASE GATE
+
+The application must not be declared production-ready unless all critical requirements pass.
+
+Mandatory conditions:
+
+Inventory variation tests pass.
+Overselling protection passes.
+Online payment sandbox tests pass.
+COD tests pass.
+Inventory restoration tests pass.
+Duplicate order protection passes.
+Price manipulation protection passes.
+Database security tests pass.
+Arabic and English checkout tests pass.
+No unresolved critical business logic bugs remain.
+
+If any test fails:
+
+Identify the root cause.
+Fix the actual code.
+Rerun the failed test.
+Run related regression tests.
+Report the final result honestly.
+
+Never mark untested functionality as PASS.
+
+Never claim a real payment integration is production-ready when it has only been mocked or when credentials are missing.
+
+Create a dedicated automated test suite and document how to run it.
+
+30. FINAL DELIVERY REQUIREMENTS
+
+Deliver:
+
+Complete source code.
+Full project structure.
+Functional frontend.
+Functional backend.
+Database configuration.
+Authentication configuration.
+Admin dashboard.
+Firestore Security Rules.
+Backend functions.
+Payment integration.
+Inventory management.
+Shipping configuration.
+Environment variable example file.
+Firebase setup guide.
+Google OAuth setup guide.
+Facebook OAuth setup guide.
+Paymob configuration guide.
+Deployment instructions.
+Automated test suite.
+Test report.
+README documentation.
+
+The README must explain:
+
+How to install dependencies.
+How to run the application.
+How to configure Firebase.
+How to configure Google and Facebook authentication.
+How to configure payment providers.
+How to configure shipping.
+How to run tests.
+How to deploy the application.
+FINAL NON-NEGOTIABLE INSTRUCTION
+
+Build a genuine, scalable, professional Egyptian perfume e-commerce business platform.
+
+Customers must be able to:
+
+Browse perfumes.
+Select sizes.
+See real availability.
+Add products to their cart.
+Register and log in.
+Pay using supported payment methods.
+Choose Cash on Delivery.
+Complete checkout.
+Track orders.
+
+The owner must be able to:
+
+Manage products.
+Manage product variations.
+Manage individual stock quantities.
+Manage payments.
+Manage orders.
+Manage customers.
+Manage shipping prices.
+Manage coupons.
+Manage homepage banners.
+Manage store settings.
+Monitor sales and inventory.
+
+All core business operations must be connected to a real backend.
+
+Prioritize security, correctness, reliability, performance, premium design, and customer experience.
+
+Do not deliver a visual prototype.
+
+Do not stop at a project plan.
+
+Start implementing the actual application now, work through all development phases, and verify the implemented functionality with real automated tests.

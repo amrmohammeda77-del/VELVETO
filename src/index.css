@@ -1,0 +1,402 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Cinzel', 'Playfair Display', 'Amiri', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', 'Tajawal', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  *::-webkit-scrollbar,
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+    background: transparent;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.015em;
+  }
+
+  :dir(rtl) h1,
+  :dir(rtl) h2,
+  :dir(rtl) h3,
+  :dir(rtl) .font-display {
+    font-family: 'Amiri', 'Tajawal', serif;
+    letter-spacing: 0;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes pageEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.992);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes routeBarSweep {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  65% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+@keyframes btnClickPop {
+  0% {
+    transform: scale(0.94);
+    box-shadow: 0 0 0 0 rgba(200, 220, 240, 0.45);
+  }
+  55% {
+    transform: scale(1.03);
+    box-shadow: 0 0 0 8px rgba(200, 220, 240, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(200, 220, 240, 0);
+  }
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes backdropEnter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes drawerEnterLtr {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes drawerEnterRtl {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes panelDropEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalZoomEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes heartPop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.28);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes barGrow {
+  from {
+    transform: scaleX(0);
+    opacity: 0.45;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes badgePop {
+  0% {
+    transform: scale(0.8);
+  }
+  55% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tabPanelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: pageEnter 440ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.route-bar-sweep {
+  transform-origin: start;
+  animation: routeBarSweep 540ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+button:not(:disabled) {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    opacity 180ms ease;
+}
+
+button:not(:disabled):active {
+  transform: scale(0.955);
+}
+
+button.btn-click-animate:not(:disabled) {
+  animation: btnClickPop 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-enter {
+  animation: cardEnter 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--stagger, 0) * 55ms);
+}
+
+.backdrop-enter {
+  animation: backdropEnter 220ms ease-out both;
+}
+
+.drawer-enter-end {
+  animation: drawerEnterLtr 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+:dir(rtl) .drawer-enter-end {
+  animation: drawerEnterRtl 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.panel-drop-enter {
+  animation: panelDropEnter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.modal-zoom-enter {
+  animation: modalZoomEnter 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.heart-pop {
+  animation: heartPop 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bar-grow {
+  transform-origin: left center;
+  animation: barGrow 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--bar-idx, 0) * 60ms);
+}
+
+:dir(rtl) .bar-grow {
+  transform-origin: right center;
+}
+
+.badge-pop {
+  display: inline-block;
+  animation: badgePop 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-reveal {
+  animation: heroReveal 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--reveal-idx, 0) * 85ms);
+}
+
+.tab-panel-enter {
+  animation: tabPanelEnter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.perfume-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.perfume-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 28%,
+    rgba(200, 220, 240, 0.22) 50%,
+    transparent 72%
+  );
+  transform: translateX(-115%);
+  transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .perfume-sheen::after,
+.group:active .perfume-sheen::after {
+  transform: translateX(115%);
+}
+
+@keyframes skeletonShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(148, 178, 212, 0.16) 48%,
+    rgba(255, 255, 255, 0.34) 54%,
+    transparent 100%
+  );
+  animation: skeletonShimmer 1.65s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.dark .skeleton-shimmer::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(190, 214, 240, 0.14) 50%,
+    transparent 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .page-enter,
+  .route-bar-sweep,
+  .card-enter,
+  .backdrop-enter,
+  .drawer-enter-end,
+  .panel-drop-enter,
+  .modal-zoom-enter,
+  .heart-pop,
+  .bar-grow,
+  .badge-pop,
+  .hero-reveal,
+  .tab-panel-enter,
+  button.btn-click-animate:not(:disabled) {
+    animation: none !important;
+  }
+  button:not(:disabled):active {
+    transform: none !important;
+  }
+  .perfume-sheen::after,
+  .skeleton-shimmer::after {
+    display: none;
+    animation: none !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}

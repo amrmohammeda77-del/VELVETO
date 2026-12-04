@@ -1,0 +1,8 @@
+{
+  "name": "محل عطور",
+  "description": "Haute Parfumerie & Luxury Fragrance House in Egypt — Arabic Oud, French Eau de Parfum, and Artisanal Oil Attars with Egyptian shipping, Paymob, and Cash on Delivery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
