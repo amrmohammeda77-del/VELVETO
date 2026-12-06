@@ -47,6 +47,19 @@ export function buildWhatsappHref(rawNumber: string | undefined | null): string 
   return `https://wa.me/${digits}`;
 }
 
+export function buildWhatsappOrderHref(
+  rawNumber: string | undefined | null,
+  message: string,
+): string | null {
+  const href = buildWhatsappHref(rawNumber);
+  if (!href) return null;
+
+  const url = new URL(href);
+  if (url.hostname !== 'wa.me') return null;
+  url.searchParams.set('text', message);
+  return url.toString();
+}
+
 export function buildInstagramHref(rawHandleOrUrl: string | undefined | null): string | null {
   const raw = String(rawHandleOrUrl || '').trim();
   if (!raw || UNSAFE_SCHEME_RE.test(raw)) return null;

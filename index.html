@@ -3,6 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <script>
+      try {
+        const theme = localStorage.getItem('velveto_theme_v1');
+        const isDark =
+          theme === 'dark' ||
+          (theme !== 'light' &&
+            (theme === 'system' ? matchMedia('(prefers-color-scheme: dark)').matches : true));
+        document.documentElement.classList.toggle('dark', isDark);
+      } catch {
+        document.documentElement.classList.add('dark');
+      }
+    </script>
     <title>VELVETO — Winter Haute Parfumerie</title>
     <meta
       name="description"

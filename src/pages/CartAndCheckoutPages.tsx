@@ -18,6 +18,7 @@ import {
   ORDER_STATUS_LABELS,
 } from '../lib/egypt';
 import { t } from '../lib/i18n';
+import { buildWhatsappOrderHref } from '../lib/social';
 import type {
   CheckoutCalculation,
   CustomerAddress,
@@ -482,8 +483,7 @@ export function CheckoutPage() {
     { num: 4, label: dict.stepConfirmed },
   ] as const;
 
-  const buildWhatsappOrderHref = (ord: Order) => {
-    const digits = settings.whatsappNumber.replace(/[^\d]/g, '');
+  const getWhatsappOrderHref = (ord: Order) => {
     const lines = ord.items
       .map(
         (i) =>
@@ -500,8 +500,9 @@ export function CheckoutPage() {
       lang === 'ar'
         ? `طلب جديد #${ord.orderNumber}\nالعميل: ${ord.customerName}\nالموبايل: ${ord.customerPhone}\nالبريد: ${ord.customerEmail}\nطريقة الاستلام: ${method}\nالعنوان: ${address}\nالمنتجات:\n${lines}\nالشحن: ${ord.shippingPiasters ? formatEGP(ord.shippingPiasters, 'ar') : 'مجاني'}\nالإجمالي النهائي: ${formatEGP(ord.totalPiasters, 'ar')}`
         : `New Order #${ord.orderNumber}\nCustomer: ${ord.customerName}\nPhone: ${ord.customerPhone}\nEmail: ${ord.customerEmail}\nFulfillment: ${method}\nAddress: ${ord.fulfillmentMethod === 'pickup' ? address : `${ord.governorate}, ${ord.city}, ${ord.area}, ${ord.street} Bldg ${ord.buildingNumber}${ord.floor ? `, Floor ${ord.floor}` : ''}${ord.apartment ? `, Apt ${ord.apartment}` : ''}${ord.instructions ? `, Instructions: ${ord.instructions}` : ''}`}\nItems:\n${lines}\nShipping: ${ord.shippingPiasters ? formatEGP(ord.shippingPiasters, 'en') : 'Free'}\nFinal total: ${formatEGP(ord.totalPiasters, 'en')}`;
-    return `https://wa.me/${digits}?text=${encodeURIComponent(msg)}`;
+    return buildWhatsappOrderHref(settings.whatsappNumber, msg);
   };
+  const whatsappOrderHref = confirmedOrder ? getWhatsappOrderHref(confirmedOrder) : null;
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6 sm:space-y-8">
@@ -589,9 +590,9 @@ export function CheckoutPage() {
           </div>
 
           <div className="flex flex-wrap gap-3 pt-2">
-            {settings.whatsappNumber.replace(/[^\d]/g, '').length > 0 && (
+            {whatsappOrderHref && (
               <a
-                href={buildWhatsappOrderHref(confirmedOrder)}
+                href={whatsappOrderHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="h-11 px-5 rounded-lg bg-[#111A2B] dark:bg-[#DCE8F5] text-[#F3F6FA] dark:text-[#06080D] text-sm font-semibold inline-flex items-center gap-2"
@@ -608,6 +609,13 @@ export function CheckoutPage() {
               {dict.trackOrder}
             </button>
           </div>
+          {whatsappOrderHref && (
+            <p className="text-xs text-[#4D5E75] dark:text-[#8FA0B8]">
+              {lang === 'ar'
+                ? 'سيفتح واتساب برسالة الطلب جاهزة. اضغط إرسال داخل واتساب لإتمام الإرسال.'
+                : 'WhatsApp will open with your order ready. Press Send in WhatsApp to submit it.'}
+            </p>
+          )}
         </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">

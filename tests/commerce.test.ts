@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { onRequest as proxyPagesApiRequest } from '../functions/api/[[path]]';
 import { createApiApp } from '../server/app';
 import {
   type ActorIdentity,
@@ -21,6 +22,7 @@ import { scoreProductsForQuiz } from '../src/lib/scentQuiz';
 import {
   buildFacebookHref,
   buildInstagramHref,
+  buildWhatsappOrderHref,
   buildTiktokHref,
   buildWhatsappHref,
   getConfiguredSocialLinks,
@@ -291,6 +293,49 @@ const baseCheckoutPayload = {
 };
 
 describe('VELVETO E-Commerce Production Test Suite', () => {
+  it('proxies Cloudflare Pages API requests to the configured same-origin backend', async () => {
+    const missingOrigin = await proxyPagesApiRequest({
+      request: new Request('https://store.example.com/api/health'),
+      env: {},
+    });
+    expect(missingOrigin.status).toBe(503);
+    expect(await missingOrigin.json()).toMatchObject({
+      error: 'API_ORIGIN_NOT_CONFIGURED',
+    });
+    const invalidOrigin = await proxyPagesApiRequest({
+      request: new Request('https://store.example.com/api/health'),
+      env: { API_ORIGIN: 'ftp://localhost' },
+    });
+    expect(invalidOrigin.status).toBe(503);
+
+    const upstreamResponse = new Response('upstream response', { status: 201 });
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(upstreamResponse);
+    try {
+      const response = await proxyPagesApiRequest({
+        request: new Request('https://store.example.com/api/checkout/submit?source=site', {
+          method: 'POST',
+          headers: {
+            cookie: 'nothing_admin_session=session-token',
+            'content-type': 'application/json',
+          },
+          body: '{"items":[]}',
+        }),
+        env: { API_ORIGIN: 'https://api.example.com' },
+      });
+
+      expect(response.status).toBe(201);
+      const forwarded = fetchSpy.mock.calls[0]?.[0];
+      expect(forwarded).toBeInstanceOf(Request);
+      if (!(forwarded instanceof Request)) throw new Error('Expected the proxy to forward a Request');
+      expect(forwarded.url).toBe('https://api.example.com/api/checkout/submit?source=site');
+      expect(forwarded.headers.get('cookie')).toBe('nothing_admin_session=session-token');
+      expect(forwarded.headers.get('x-forwarded-host')).toBe('store.example.com');
+      expect(await forwarded.text()).toBe('{"items":[]}');
+    } finally {
+      fetchSpy.mockRestore();
+    }
+  });
+
   it('TEST 0 — Production default state seeds 3 bilingual categories, 6 perfumes (3 photos each), hero video, and 50ml/100ml/125ml sizes', () => {
     const clean = new CommerceEngine(null);
     const storefront = clean.getPublicStorefront();
@@ -1061,6 +1106,14 @@ describe('VELVETO E-Commerce Production Test Suite', () => {
 
   it('TEST 18 — Social media settings validation, XSS URL rejection & app deep-link builders', async () => {
     expect(buildWhatsappHref('01012345678')).toBe('https://wa.me/201012345678');
+    const orderHref = buildWhatsappOrderHref('01012345678', 'Order #123\nTotal: 250 EGP');
+    expect(orderHref).not.toBeNull();
+    if (!orderHref) throw new Error('Expected a valid WhatsApp order link');
+    const orderUrl = new URL(orderHref);
+    expect(orderUrl.origin + orderUrl.pathname).toBe('https://wa.me/201012345678');
+    expect(orderUrl.searchParams.get('text')).toBe('Order #123\nTotal: 250 EGP');
+    expect(buildWhatsappOrderHref('not-a-number', 'Order #123')).toBeNull();
+    expect(buildWhatsappOrderHref('https://example.com', 'Order #123')).toBeNull();
     expect(buildInstagramHref('@bebo.store')).toBe('https://www.instagram.com/bebo.store/');
     expect(buildTiktokHref('bebo_official')).toBe('https://www.tiktok.com/@bebo_official');
     expect(buildFacebookHref('beboelkalb')).toBe('https://www.facebook.com/beboelkalb');

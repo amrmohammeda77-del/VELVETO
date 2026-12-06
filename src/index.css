@@ -6,6 +6,11 @@
     --font-display: 'Cinzel', 'Playfair Display', 'Amiri', Georgia, serif;
     --font-sans: 'Plus Jakarta Sans', 'Tajawal', system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
+    color-scheme: light;
+  }
+
+  :root.dark {
+    color-scheme: dark;
   }
 
   html,
